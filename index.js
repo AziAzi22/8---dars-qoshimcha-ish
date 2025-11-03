@@ -118,7 +118,6 @@
 // +-------------+---------+
 // (student, class) is the primary key (combination of columns with unique values) for this table.
 // Each row of this table indicates the name of a student and the class in which they are enrolled.
- 
 
 // Write a solution to find all the classes that have at least five students.
 
@@ -126,11 +125,9 @@
 
 // The result format is in the following example.
 
- 
-
 // Example 1:
 
-// Input: 
+// Input:
 // Courses table:
 // +---------+----------+
 // | student | class    |
@@ -145,20 +142,19 @@
 // | H       | Math     |
 // | I       | Math     |
 // +---------+----------+
-// Output: 
+// Output:
 // +---------+
 // | class   |
 // +---------+
 // | Math    |
 // +---------+
-// Explanation: 
+// Explanation:
 // - Math has 6 students, so we include it.
 // - English has 1 student, so we do not include it.
 // - Biology has 1 student, so we do not include it.
 // - Computer has 1 student, so we do not include it.
 
-// js emas boshqa tilda ishlash kerak ekan bu masalani lekin js da bo'lsa tog'ri edi 
-
+// js emas boshqa tilda ishlash kerak ekan bu masalani lekin js da bo'lsa tog'ri edi
 
 // function findClassesWithFiveStudents(arr) {
 //     let x = {}
@@ -186,7 +182,6 @@
 // ];
 // console.log(findClassesWithFiveStudents(Courses));
 
-
 // codewars
 
 // 1 - masala
@@ -210,7 +205,6 @@
 
 // ("-++-", "-+-+") ➞ "-+00"
 
-
 // function neutralise(s1, s2) {
 //   let result = "";
 //   for (let i = 0; i < s1.length; i++) {
@@ -227,9 +221,7 @@
 // console.log(neutralise("-+-+-+", "-+-+-+"))
 // console.log(neutralise("-++-", "-+-+"))
 
-
-// 2 - masala 
-
+// 2 - masala
 
 // Description:
 // Write a function that takes an integer as input, and returns the number of bits that are equal to one in the binary representation of that number. You can guarantee that input is non-negative.
@@ -243,12 +235,79 @@
 //     let result = 0
 //     while (n > 0) {
 //         result = (n % 2) + result
-//         n = Math.floor(n / 2)        
+//         n = Math.floor(n / 2)
 //     }
 //     return result
 // }
 // console.log(countBits(1234));
 
+// 3 - masala
 
-// 3 - masala 
+// Create a function named divisors/Divisors that takes an integer n > 1 and returns an array with all of the integer's divisors(except for 1 and the number itself), from smallest to largest. If the number is prime return the string '(integer) is prime' (null in C#, empty table in COBOL) (use Either String a in Haskell and Result<Vec<u32>, String> in Rust).
+// Examples:
+// divisors(12) --> [2, 3, 4, 6]
+// divisors(25) --> [5]
+// divisors(13) --> "13 is prime"
 
+// function divisors(integer) {
+//   let result = [];
+//   for (let i = 2; i < integer; i++) {
+//     if (integer % i === 0) {
+//       result.push(i);
+//     }
+//   }
+//   if (result.length === 0) return `${integer} is prime`;
+//   return result;
+// }
+// console.log(divisors(12));
+// console.log(divisors(25));
+// console.log(divisors(13));
+
+// 4 - masala
+
+// Your task is to sort a given string. Each word in the string will contain a single number. This number is the position the word should have in the result.
+// Note: Numbers can be from 1 to 9. So 1 will be the first word (not 0).
+// If the input string is empty, return an empty string. The words in the input String will only contain valid consecutive numbers.
+// Examples
+// "is2 Thi1s T4est 3a"  -->  "Thi1s is2 3a T4est"
+// "4of Fo1r pe6ople g3ood th5e the2"  -->  "Fo1r the2 g3ood 4of th5e pe6ople"
+// ""  -->  ""
+
+// function order(words) {
+//   words = words.split(" ");
+//   let object = {};
+//   for (const element of words) {
+//     for (let i = 0; i < element.length; i++) {
+//       if (element[i] > 0) {
+//         object[element[i]] = element;
+//       }
+//     }
+//   }
+//   return Object.values(object).join(" ");
+// }
+// console.log(order("is2 Thi1s T4est 3a"));
+// console.log(order("4of Fo1r pe6ople g3ood th5e the2"));
+
+
+// 5 - masala 
+
+// You are going to be given a non-empty string. Your job is to return the middle character(s) of the string.
+// If the string's length is odd, return the middle character.
+// If the string's length is even, return the middle 2 characters.
+// Examples:
+// "test" --> "es"
+// "testing" --> "t"
+// "middle" --> "dd"
+
+// function getMiddle(s) {
+//   //Code goes here!
+//  if(s.length % 2 === 1){
+//    return s[Math.ceil(s.length/2) - 1]
+//   }else{
+//     return s[Math.floor(s.length/2) - 1] + s[Math.ceil(s.length/2)]
+//   }
+//   }
+//   console.log(getMiddle("test"));
+//   console.log(getMiddle("testing"));
+//   console.log(getMiddle("middle"));
+  
